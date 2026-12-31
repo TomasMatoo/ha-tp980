@@ -13,16 +13,13 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import DOMAIN
 from .coordinator import TP980ConfigEntry, TP980Coordinator
+from .entity import TP980Entity, TP980ProbeEntity
 from .protocol import ProbeReading
 
 PARALLEL_UPDATES = 0
-
-PROBE_COLORS = ("black", "white", "yellow", "red")
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -81,22 +78,7 @@ async def async_setup_entry(
     entry.async_on_unload(coordinator.async_add_probe_listener(_add_probe))
 
 
-class TP980Entity(SensorEntity):
-    """Base entity."""
-
-    _attr_has_entity_name = True
-    _attr_should_poll = False
-
-    def __init__(self, coordinator: TP980Coordinator) -> None:
-        """Initialize."""
-        self.coordinator = coordinator
-
-    async def async_added_to_hass(self) -> None:
-        """Subscribe to updates."""
-        self.async_on_remove(self.coordinator.async_add_listener(self.async_write_ha_state))
-
-
-class BoosterBatterySensor(TP980Entity):
+class BoosterBatterySensor(TP980Entity, SensorEntity):
     """Battery of the booster (the display knows only 0 to 3 bars)."""
 
     _attr_device_class = SensorDeviceClass.BATTERY
@@ -106,9 +88,7 @@ class BoosterBatterySensor(TP980Entity):
 
     def __init__(self, coordinator: TP980Coordinator) -> None:
         """Initialize."""
-        super().__init__(coordinator)
-        self._attr_unique_id = f"{coordinator.address}_battery"
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, coordinator.address)})
+        super().__init__(coordinator, "battery")
 
     @property
     def available(self) -> bool:
@@ -121,7 +101,7 @@ class BoosterBatterySensor(TP980Entity):
         return self.coordinator.booster_battery
 
 
-class ProbeSensor(TP980Entity):
+class ProbeSensor(TP980ProbeEntity, SensorEntity):
     """One value of one probe."""
 
     entity_description: ProbeSensorDescription
@@ -133,18 +113,8 @@ class ProbeSensor(TP980Entity):
         description: ProbeSensorDescription,
     ) -> None:
         """Initialize."""
-        super().__init__(coordinator)
+        super().__init__(coordinator, index, description.key)
         self.entity_description = description
-        self._index = index
-        probe_id = f"{coordinator.address}_probe{index + 1}"
-        self._attr_unique_id = f"{probe_id}_{description.key}"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, probe_id)},
-            name=f"TP980 probe {index + 1} {PROBE_COLORS[index]}",
-            manufacturer="ThermoPro",
-            model="TempSpike Pro probe",
-            via_device_id=coordinator.booster_device_id,
-        )
 
     @property
     def available(self) -> bool:

@@ -1,0 +1,40 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the booster you want to set up.",
+        "data": {
+          "address": "Booster"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Do you want to set up {name}? Turn off Bluetooth on your phone or close the TempPro app first, the booster accepts only one connection. If no data shows up, turn the booster off and on again."
+      }
+    },
+    "abort": {
+      "already_configured": "This booster is already configured.",
+      "already_in_progress": "Setup is already in progress.",
+      "no_devices_found": "No TP980 booster found. Power cycle the booster and make sure the TempPro app is not connected to it."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "core": {
+        "name": "Core"
+      },
+      "ambient": {
+        "name": "Ambient"
+      },
+      "tip": {
+        "name": "Tip"
+      },
+      "middle": {
+        "name": "Middle"
+      },
+      "rear": {
+        "name": "Rear"
+      }
+    }
+  }
+}

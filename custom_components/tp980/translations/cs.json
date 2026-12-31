@@ -1,0 +1,40 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Vyber základnu, kterou chceš přidat.",
+        "data": {
+          "address": "Základna"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Chceš přidat {name}? Nejdřív vypni Bluetooth v telefonu nebo zavři aplikaci TempPro, základna umí jen jedno spojení. Když se data neobjeví, základnu vypni a znovu zapni."
+      }
+    },
+    "abort": {
+      "already_configured": "Tahle základna už je přidaná.",
+      "already_in_progress": "Nastavení už probíhá.",
+      "no_devices_found": "Základna TP980 nenalezena. Vypni ji a zapni a zkontroluj, že k ní není připojená aplikace TempPro."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "core": {
+        "name": "Jádro"
+      },
+      "ambient": {
+        "name": "Gril"
+      },
+      "tip": {
+        "name": "Špička"
+      },
+      "middle": {
+        "name": "Střed"
+      },
+      "rear": {
+        "name": "Vnější"
+      }
+    }
+  }
+}

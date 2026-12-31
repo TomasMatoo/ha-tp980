@@ -74,6 +74,8 @@ async def test_full_cycle(hass, caplog) -> None:
         assert states["sensor.tp980_probe_2_white_ambient"] == "120.0"
         assert states["sensor.tp980_probe_2_white_battery"] == "76"
         assert entry.data[CONF_PROBES] == [1]
+        assert hass.states.get("binary_sensor.tp980_connectivity").state == "on"
+        assert hass.states.get("binary_sensor.tp980_probe_2_white_connectivity").state == "on"
         booster = _device(hass, entry, ADDRESS)
         probe = _device(hass, entry, f"{ADDRESS}_probe2")
         assert booster.name == "TP980"
@@ -86,6 +88,8 @@ async def test_full_cycle(hass, caplog) -> None:
         coordinator.async_expire_probes()
         assert hass.states.get("sensor.tp980_probe_2_white_core").state == "unavailable"
         assert hass.states.get("sensor.tp980_battery").state == "100"
+        assert hass.states.get("binary_sensor.tp980_probe_2_white_connectivity").state == "off"
+        assert hass.states.get("binary_sensor.tp980_connectivity").state == "on"
         client.callback(None, bytearray(WHITE))
         assert hass.states.get("sensor.tp980_probe_2_white_core").state == "77.7"
 
@@ -93,6 +97,7 @@ async def test_full_cycle(hass, caplog) -> None:
         client.on_disconnect(client)
         await _wait(hass, lambda: client.disconnect.await_count)
         assert hass.states.get("sensor.tp980_battery").state == "unavailable"
+        assert hass.states.get("binary_sensor.tp980_connectivity").state == "off"
         assert hass.states.get("sensor.tp980_probe_2_white_core").state == "unavailable"
 
         # Booster is turned on again.

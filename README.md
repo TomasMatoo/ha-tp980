@@ -14,14 +14,14 @@ There are two ways to use it. Pick one, the booster accepts only one Bluetooth c
 
 - For each probe: core (lowest internal temperature), ambient, tip, middle and rear temperature, battery
 - Booster battery (the booster only reports 0 to 3 bars)
+- Connectivity of the booster (integration only) and of each probe
 
 ## Custom integration
 
-1. HACS → ⋮ → Custom repositories → add `https://github.com/TomasMatoo/ha-tp980`, type Integration.
-2. Download it and restart Home Assistant.
+1. Settings → Marketplace → Add from link → `TomasMatoo/ha-tp980`. On Home Assistant older than 2026.11 use HACS instead: ⋮ → Custom repositories, type Integration.
+2. Install it and restart Home Assistant.
 3. Turn off Bluetooth on your phone or close the TempPro app, then turn on the booster.
 4. Settings → Devices & services. The booster should be discovered as `TP980R`.
-
 5. If no data shows up, turn the booster off and on again.
 
 Probes are added when they send data for the first time, so take them out of the charger.

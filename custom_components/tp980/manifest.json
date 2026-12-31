@@ -1,0 +1,19 @@
+{
+  "domain": "tp980",
+  "name": "ThermoPro TP980 (TempSpike Pro)",
+  "bluetooth": [
+    {
+      "connectable": true,
+      "local_name": "TP980*"
+    }
+  ],
+  "codeowners": ["@TomasMatoo"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/TomasMatoo/ha-tp980",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/TomasMatoo/ha-tp980/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
